@@ -17,7 +17,7 @@ export class BlockchainClient {
       );
     }
 
-    this.provider = new ethers.JsonRpcProvider(rpcUrl);
+    this.provider = new ethers.JsonRpcProvider(rpcUrl, undefined, { cacheTimeout: -1 });
     this.wallet = new ethers.Wallet(pk, this.provider);
     this.contract = new ethers.Contract(contractAddress, nftAbi, this.wallet);
   }

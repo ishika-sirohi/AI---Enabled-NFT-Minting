@@ -14,9 +14,9 @@ async function main() {
     aiMinter.address
   );
 
-  await contract.deployed();
+  await contract.waitForDeployment();
 
-  console.log("AiMintableNFT deployed to:", contract.address);
+  console.log("AiMintableNFT deployed to:", await contract.getAddress());
   console.log("AI minter address:", aiMinter.address);
 }
 
