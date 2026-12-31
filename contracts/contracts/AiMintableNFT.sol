@@ -3,7 +3,6 @@ pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/utils/Counters.sol";
 
 /**
  * @title AiMintableNFT
@@ -12,9 +11,8 @@ import "@openzeppelin/contracts/utils/Counters.sol";
  *         after generating and pinning metadata (e.g. via IPFS).
  */
 contract AiMintableNFT is ERC721URIStorage, Ownable {
-    using Counters for Counters.Counter;
 
-    Counters.Counter private _tokenIds;
+    uint256 private _tokenIds;
 
     // Address allowed to perform AI mints
     address public aiMinter;
@@ -79,8 +77,7 @@ contract AiMintableNFT is ERC721URIStorage, Ownable {
             revert ExceedsWalletLimit();
         }
 
-        _tokenIds.increment();
-        uint256 newTokenId = _tokenIds.current();
+        uint256 newTokenId = ++_tokenIds;
 
         _safeMint(to, newTokenId);
         _setTokenURI(newTokenId, tokenURI_);
@@ -97,7 +94,7 @@ contract AiMintableNFT is ERC721URIStorage, Ownable {
     }
 
     function totalMinted() external view returns (uint256) {
-        return _tokenIds.current();
+        return _tokenIds;
     }
 }
 
