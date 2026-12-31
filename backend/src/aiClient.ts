@@ -78,7 +78,7 @@ Return strictly valid JSON.
 
     let parsed: unknown;
     try {
-      parsed = JSON.parse(rawContent);
+      parsed = JSON.parse(rawContent.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
     } catch {
       throw new Error("AI returned invalid JSON");
     }
