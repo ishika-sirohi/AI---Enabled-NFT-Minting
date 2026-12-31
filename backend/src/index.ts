@@ -90,7 +90,7 @@ app.post("/api/mint", async (req, res) => {
     const mintedEvent = receipt.logs?.[0];
 
     res.json({
-      txHash: receipt.transactionHash,
+      txHash: receipt.hash,
       tokenUri,
       contractAddress: blockchainClient.getContractAddress(),
       rawReceipt: receipt,
